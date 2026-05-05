@@ -1,0 +1,501 @@
+// Página de detalle de venta
+
+import { useState, useEffect } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { useVentas } from '../contexts/VentasContext';
+import { useAuth } from '../contexts/AuthContext';
+import { useAccionesRapidas } from '../hooks/useAccionesRapidas';
+import { Button, Badge, Toast, LoadingSpinner } from '../components/common';
+import { formatCurrency, formatDate } from '../utils/formatters';
+import { ESTADOS_VENTA, TIPOS_VENTA } from '../utils/constants';
+import styles from './VentaDetail.module.css';
+
+export const VentaDetailPage = () => {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const { obtenerVenta, cambiarEstado } = useVentas();
+  const { isAdministrador } = useAuth();
+  const { llamar, enviarEmail, copiarDireccion } = useAccionesRapidas();
+  
+  const [venta, setVenta] = useState(null);
+  const [toast, setToast] = useState(null);
+  const [showImageModal, setShowImageModal] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const ventaData = obtenerVenta(id);
+    if (ventaData) {
+      setVenta(ventaData);
+    } else {
+      setToast({ message: 'Venta no encontrada', type: 'error' });
+      setTimeout(() => navigate(-1), 2000);
+    }
+    setLoading(false);
+  }, [id]);
+
+  const handleMarcarVisto = async () => {
+    const result = await cambiarEstado(id, ESTADOS_VENTA.VISTO);
+    
+    if (result.success) {
+      setToast({ message: result.message, type: 'success' });
+      setVenta(prev => ({ ...prev, estado: ESTADOS_VENTA.VISTO }));
+    } else {
+      setToast({ message: result.message, type: 'error' });
+    }
+  };
+
+  const handleLlamar = () => {
+    llamar(venta.cliente.telefono);
+    setToast({ message: 'Iniciando llamada...', type: 'info' });
+  };
+
+  const handleEnviarEmail = () => {
+    enviarEmail(
+      venta.cliente.email,
+      `Seguimiento Venta - ${venta.producto}`,
+      `Hola ${venta.cliente.nombre}, ...`
+    );
+    setToast({ message: 'Abriendo cliente de correo...', type: 'info' });
+  };
+
+  const handleCopiarDireccion = async () => {
+    const result = await copiarDireccion(venta.cliente.direccion);
+    setToast({ 
+      message: result.message || 'Dirección copiada', 
+      type: result.success ? 'success' : 'error' 
+    });
+  };
+
+  const handleBack = () => {
+    navigate(-1);
+  };
+
+  if (loading) {
+    return <LoadingSpinner message="Cargando detalle..." />;
+  }
+
+  if (!venta) {
+    return null;
+  }
+
+  const puedeValidar = isAdministrador() && venta.estado === ESTADOS_VENTA.PENDIENTE;
+  const estadoBadgeVariant = venta.estado === ESTADOS_VENTA.VISTO ? 'success' : 'warning';
+  const tipoBadgeVariant = venta.tipo === TIPOS_VENTA.CREDITO ? 'info' : 'secondary';
+
+  return (
+    <div className={styles['detail-container']}>
+      {/* Header profesional */}
+      <header className={styles['detail-header']}>
+        <div className={styles['detail-header-left']}>
+          <button className={styles['back-button']} onClick={handleBack}>
+            ←
+          </button>
+          <h1 className={styles['detail-title']}>Detalle del Registro</h1>
+        </div>
+        <div className={styles['detail-header-right']}>
+          {puedeValidar && (
+            <Button variant="success" onClick={handleMarcarVisto}>
+              ✓ Marcar como Visto
+            </Button>
+          )}
+        </div>
+      </header>
+
+      <div className={styles['detail-content']}>
+        <div className={styles['detail-layout']}>
+          {/* Columna principal */}
+          <div className={styles['detail-main']}>
+            {/* Card de información del cliente */}
+            <div className={styles['info-card']}>
+              <div className={styles['info-card-header']}>
+                <h2 className={styles['info-card-title']}>
+                  <span className={styles['info-card-icon']}>👤</span>
+                  Información del Cliente
+                </h2>
+              </div>
+              <div className={styles['info-grid']}>
+                <div className={styles['info-row']}>
+                  <span className={styles['info-label']}>Nombre</span>
+                  <span className={styles['info-value']}>{venta.cliente.nombre}</span>
+                </div>
+                <div className={styles['info-row']}>
+                  <span className={styles['info-label']}>Teléfono</span>
+                  <span className={styles['info-value']}>
+                    {venta.cliente.telefono}
+                    <Button 
+                      variant="ghost" 
+                      size="small" 
+                      onClick={handleLlamar}
+                      style={{ marginLeft: '0.5rem' }}
+                    >
+                      📞
+                    </Button>
+                  </span>
+                </div>
+                <div className={styles['info-row']}>
+                  <span className={styles['info-label']}>Email</span>
+                  <span className={styles['info-value']}>
+                    {venta.cliente.email}
+                    <Button 
+                      variant="ghost" 
+                      size="small" 
+                      onClick={handleEnviarEmail}
+                      style={{ marginLeft: '0.5rem' }}
+                    >
+                      ✉️
+                    </Button>
+                  </span>
+                </div>
+                <div className={styles['info-row']}>
+                  <span className={styles['info-label']}>Dirección</span>
+                  <span className={styles['info-value']}>
+                    {venta.cliente.direccion}
+                    <Button 
+                      variant="ghost" 
+                      size="small" 
+                      onClick={handleCopiarDireccion}
+                      style={{ marginLeft: '0.5rem' }}
+                    >
+                      📋
+                    </Button>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Card de información de venta */}
+            <div className={styles['info-card']}>
+              <div className={styles['info-card-header']}>
+                <h2 className={styles['info-card-title']}>
+                  <span className={styles['info-card-icon']}>📦</span>
+                  Información de Venta
+                </h2>
+              </div>
+              <div className={styles['info-grid']}>
+                <div className={styles['info-row']}>
+                  <span className={styles['info-label']}>Producto</span>
+                  <span className={styles['info-value']}>{venta.producto}</span>
+                </div>
+                <div className={styles['info-row']}>
+                  <span className={styles['info-label']}>Valor</span>
+                  <span className={styles['info-value large']}>{formatCurrency(venta.valor)}</span>
+                </div>
+                <div className={styles['info-row']}>
+                  <span className={styles['info-label']}>Tipo</span>
+                  <span className={styles['info-value']}>
+                    <Badge variant={tipoBadgeVariant}>{venta.tipo}</Badge>
+                  </span>
+                </div>
+                {isAdministrador() && (
+                  <div className={styles['info-row']}>
+                    <span className={styles['info-label']}>Vendedor</span>
+                    <span className={styles['info-value']}>{venta.vendedor.nombre}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Card de comprobante */}
+            <div className={styles['comprobante-card']}>
+              <div className={styles['info-card-header']}>
+                <h2 className={styles['info-card-title']}>
+                  <span className={styles['info-card-icon']}>📄</span>
+                  Comprobante
+                </h2>
+              </div>
+              <div className={styles['comprobante-preview']}>
+                {venta.comprobante ? (
+                  <img
+                    src={venta.comprobante}
+                    alt="Comprobante"
+                    className={styles['comprobante-image']}
+                    onClick={() => setShowImageModal(true)}
+                  />
+                ) : (
+                  <div className={styles['comprobante-placeholder']}>
+                    <div className={styles['comprobante-placeholder-icon']}>📄</div>
+                    <p>No hay comprobante disponible</p>
+                  </div>
+                )}
+              </div>
+              {venta.comprobante && (
+                <div className={styles['comprobante-actions']}>
+                  <Button variant="secondary" size="small" onClick={() => setShowImageModal(true)}>
+                    🔍 Ampliar
+                  </Button>
+                  <Button 
+                    variant="secondary" 
+                    size="small"
+                    onClick={() => window.open(venta.comprobante, '_blank')}
+                  >
+                    ⬇️ Descargar
+                  </Button>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Sidebar */}
+          <div className={styles['detail-sidebar']}>
+            {/* Card de estado */}
+            <div className={styles['status-card']}>
+              <div className={styles['info-card-header']}>
+                <h2 className={styles['info-card-title']}>
+                  <span className={styles['info-card-icon']}>🏷️</span>
+                  Estado
+                </h2>
+              </div>
+              <div className={styles['status-current']}>
+                <div className={styles['status-icon']}>
+                  {venta.estado === ESTADOS_VENTA.VISTO ? '✅' : '⏳'}
+                </div>
+                <div className={styles['status-info']}>
+                  <p className={styles['status-label']}>Estado actual</p>
+                  <h3 className={styles['status-value']}>
+                    <Badge variant={estadoBadgeVariant}>{venta.estado}</Badge>
+                  </h3>
+                </div>
+              </div>
+              {puedeValidar && (
+                <div className={styles['status-actions']}>
+                  <Button variant="success" fullWidth onClick={handleMarcarVisto}>
+                    ✓ Validar Registro
+                  </Button>
+                </div>
+              )}
+            </div>
+
+            {/* Card de metadata */}
+            <div className={styles['info-card']}>
+              <div className={styles['info-card-header']}>
+                <h2 className={styles['info-card-title']}>
+                  <span className={styles['info-card-icon']}>ℹ️</span>
+                  Información Adicional
+                </h2>
+              </div>
+              <div className={styles['metadata-grid']}>
+                <div className={styles['metadata-item']}>
+                  <span className={styles['metadata-icon']}>📅</span>
+                  <div className={styles['metadata-content']}>
+                    <p className={styles['metadata-label']}>Fecha de registro</p>
+                    <p className={styles['metadata-value']}>{formatDate(venta.fecha)}</p>
+                  </div>
+                </div>
+                <div className={styles['metadata-item']}>
+                  <span className={styles['metadata-icon']}>🆔</span>
+                  <div className={styles['metadata-content']}>
+                    <p className={styles['metadata-label']}>ID</p>
+                    <p className={styles['metadata-value']}>{venta.id}</p>
+                  </div>
+                </div>
+                {venta.fechaValidacion && (
+                  <div className={styles['metadata-item']}>
+                    <span className={styles['metadata-icon']}>✅</span>
+                    <div className={styles['metadata-content']}>
+                      <p className={styles['metadata-label']}>Validado el</p>
+                      <p className={styles['metadata-value']}>{formatDate(venta.fechaValidacion)}</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Modal de imagen ampliada */}
+      {showImageModal && venta.comprobante && (
+        <div 
+          className={styles['image-modal-overlay']}
+          onClick={() => setShowImageModal(false)}
+        >
+          <button 
+            className={styles['image-modal-close']}
+            onClick={() => setShowImageModal(false)}
+          >
+            ✕
+          </button>
+          <img
+            src={venta.comprobante}
+            alt="Comprobante ampliado"
+            className={styles['image-modal-content']}
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
+
+      {/* Toast de notificaciones */}
+      {toast && (
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          onClose={() => setToast(null)}
+        />
+      )}
+    </div>
+  );
+};
+      <div className={styles['detalle-content']}>
+        <div className={styles['back-button']}>
+          <Button variant="secondary" onClick={() => navigate(-1)}>
+            ← Volver
+          </Button>
+        </div>
+
+        {/* Header */}
+        <div className={styles['detalle-card']}>
+          <div className={styles['detalle-header']}>
+            <div>
+              <h1 className={styles['detalle-title']}>Detalle de Venta</h1>
+              <p style={{ color: '#757575', margin: '0.5rem 0 0 0' }}>
+                ID: {venta.id}
+              </p>
+            </div>
+            <Badge estado={venta.estado} />
+          </div>
+
+          {/* Información del Cliente */}
+          <div className={styles['detalle-section']}>
+            <h2 className={styles['detalle-section-title']}>
+              👤 Información del Cliente
+            </h2>
+            <div className={styles['detalle-grid']}>
+              <div className={styles['detalle-field']}>
+                <span className={styles['detalle-label']}>Nombre</span>
+                <span className={styles['detalle-value']}>{venta.cliente.nombre}</span>
+              </div>
+              <div className={styles['detalle-field']}>
+                <span className={styles['detalle-label']}>Teléfono</span>
+                <span className={styles['detalle-value']}>{venta.cliente.telefono}</span>
+              </div>
+              <div className={styles['detalle-field']}>
+                <span className={styles['detalle-label']}>Correo</span>
+                <span className={styles['detalle-value']}>{venta.cliente.correo}</span>
+              </div>
+              <div className={styles['detalle-field']}>
+                <span className={styles['detalle-label']}>Dirección</span>
+                <span className={styles['detalle-value']}>{venta.cliente.direccion}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Información de la Venta */}
+          <div className={styles['detalle-section']}>
+            <h2 className={styles['detalle-section-title']}>
+              💰 Información de la Venta
+            </h2>
+            <div className={styles['detalle-grid']}>
+              <div className={styles['detalle-field']}>
+                <span className={styles['detalle-label']}>Producto</span>
+                <span className={styles['detalle-value']}>{venta.producto}</span>
+              </div>
+              <div className={styles['detalle-field']}>
+                <span className={styles['detalle-label']}>Valor</span>
+                <span className={styles['detalle-value-large']}>
+                  {formatCurrency(venta.valor)}
+                </span>
+              </div>
+              <div className={styles['detalle-field']}>
+                <span className={styles['detalle-label']}>Tipo</span>
+                <span className={styles['detalle-value']}>
+                  {venta.tipo === 'CLIENTE' ? 'Cliente' : 'R'}
+                </span>
+              </div>
+              <div className={styles['detalle-field']}>
+                <span className={styles['detalle-label']}>Fecha</span>
+                <span className={styles['detalle-value']}>{formatDate(venta.fecha)}</span>
+              </div>
+              {isAdministrador() && (
+                <div className={styles['detalle-field']}>
+                  <span className={styles['detalle-label']}>Vendedor</span>
+                  <span className={styles['detalle-value']}>
+                    {venta.vendedor.nombre} ({venta.vendedor.id})
+                  </span>
+                </div>
+              )}
+              {venta.observacion && (
+                <div className={styles['detalle-field']} style={{ gridColumn: '1 / -1' }}>
+                  <span className={styles['detalle-label']}>Observación</span>
+                  <span className={styles['detalle-value']}>{venta.observacion}</span>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Comprobante */}
+        <div className={styles['detalle-card']}>
+          <h2 className={styles['detalle-section-title']}>
+            📸 Comprobante de Depósito
+          </h2>
+          <div className={styles['comprobante-container']}>
+            <img
+              src={venta.comprobante.url}
+              alt="Comprobante"
+              className={styles['comprobante-image']}
+              onClick={() => setShowImageModal(true)}
+            />
+            <p style={{ color: '#757575', marginTop: '0.5rem', fontSize: '0.875rem' }}>
+              Haz clic para ver en tamaño completo
+            </p>
+          </div>
+        </div>
+
+        {/* Acciones Rápidas */}
+        <div className={styles['detalle-card']}>
+          <h2 className={styles['detalle-section-title']}>
+            ⚡ Acciones Rápidas
+          </h2>
+          <div className={styles['acciones-rapidas']}>
+            <button
+              className={styles['accion-button']}
+              onClick={() => llamar(venta.cliente.telefono)}
+            >
+              📞 Llamar
+            </button>
+            <button
+              className={styles['accion-button']}
+              onClick={() => enviarEmail(venta.cliente.correo, venta.cliente.nombre)}
+            >
+              📧 Enviar Correo
+            </button>
+            <button
+              className={styles['accion-button']}
+              onClick={handleCopiarDireccion}
+            >
+              📋 Copiar Dirección
+            </button>
+            {puedeValidar && (
+              <Button variant="success" onClick={handleMarcarVisto}>
+                ✅ Marcar como Visto
+              </Button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Modal de imagen completa */}
+      <Modal
+        isOpen={showImageModal}
+        onClose={() => setShowImageModal(false)}
+        title="Comprobante de Depósito"
+        maxWidth="90vw"
+      >
+        <img
+          src={venta.comprobante?.url}
+          alt="Comprobante completo"
+          style={{ width: '100%', borderRadius: '8px' }}
+        />
+      </Modal>
+
+      {/* Toast */}
+      {toast && (
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          onClose={() => setToast(null)}
+        />
+      )}
+    </div>
+  );
+};

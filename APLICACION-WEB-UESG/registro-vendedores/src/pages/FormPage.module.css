@@ -1,0 +1,166 @@
+/* Estilos profesionales para la página de nueva venta - RESPONSIVE */
+
+.form-page-container {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-page-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: rgba(15, 23, 42, 0.95);
+}
+
+@media (min-width: 481px) {
+  .form-page-header {
+    padding: 1rem;
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .form-page-header {
+    padding: 1rem 2rem;
+    flex-wrap: nowrap;
+  }
+}
+
+.form-page-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  flex: 1;
+}
+
+@media (min-width: 481px) {
+  .form-page-header-left {
+    gap: 1rem;
+  }
+}
+
+.form-page-title {
+  font-size: 1.25rem;
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  margin: 0;
+  word-break: break-word;
+}
+
+@media (min-width: 481px) {
+  .form-page-title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .form-page-title {
+    font-size: var(--font-h2);
+  }
+}
+
+.form-page-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin: 0.25rem 0 0 0;
+  word-break: break-word;
+}
+
+@media (min-width: 481px) {
+  .form-page-subtitle {
+    font-size: var(--font-small);
+  }
+}
+
+.form-page-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 1rem;
+  flex: 1;
+}
+
+@media (min-width: 481px) {
+  .form-page-content {
+    padding: 1.25rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .form-page-content {
+    padding: 2rem;
+  }
+}
+
+.form-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 481px) {
+  .form-card {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .form-card {
+    padding: 2rem;
+  }
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+@media (min-width: 481px) {
+  .back-button {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1.1rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .back-button {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.25rem;
+  }
+}
+
+.back-button:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border-color: var(--border-color-light);
+  transform: translateX(-2px);
+}

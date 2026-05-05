@@ -1,0 +1,147 @@
+/* Estilos para la página de detalle */
+
+.detalle-container {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding: 2rem;
+}
+
+.detalle-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.detalle-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1.5rem;
+}
+
+.detalle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.detalle-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+
+.detalle-section {
+  margin-bottom: 2rem;
+}
+
+.detalle-section:last-child {
+  margin-bottom: 0;
+}
+
+.detalle-section-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #4472C4;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.detalle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.detalle-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.detalle-label {
+  font-size: 0.875rem;
+  color: #757575;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.detalle-value {
+  font-size: 1.1rem;
+  color: #333;
+  font-weight: 500;
+}
+
+.detalle-value-large {
+  font-size: 2rem;
+  color: #4472C4;
+  font-weight: 700;
+}
+
+.comprobante-container {
+  text-align: center;
+}
+
+.comprobante-image {
+  max-width: 100%;
+  max-height: 500px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.comprobante-image:hover {
+  transform: scale(1.02);
+}
+
+.acciones-rapidas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.accion-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  background: white;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.accion-button:hover {
+  border-color: #4472C4;
+  background-color: #f5f7fa;
+  transform: translateY(-2px);
+}
+
+.back-button {
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .detalle-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .detalle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .acciones-rapidas {
+    flex-direction: column;
+  }
+}

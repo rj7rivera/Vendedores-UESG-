@@ -1,0 +1,607 @@
+/* Incentivos Admin - Diseño Premium Dark */
+
+.incentivos-container {
+  padding: 2rem;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* ==================== HEADER ==================== */
+
+.incentivos-header {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.header-icon {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.3);
+}
+
+.header-text {
+  flex: 1;
+}
+
+.header-title {
+  font-size: var(--font-h2);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  margin: 0 0 0.5rem 0;
+  letter-spacing: -0.02em;
+}
+
+.header-subtitle {
+  font-size: var(--font-small);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ==================== CONTROLES ==================== */
+
+.controles-section {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+.controles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.control-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--font-small);
+  font-weight: var(--weight-semibold);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.control-select {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  background: var(--bg-primary);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: var(--font-body);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 3rem;
+}
+
+.control-select:focus {
+  border-color: var(--color-primary);
+  background: var(--bg-elevated);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.control-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Switch Toggle */
+.switch-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.switch-input {
+  display: none;
+}
+
+.switch-slider {
+  position: relative;
+  width: 48px;
+  height: 24px;
+  background: var(--bg-primary);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-base);
+}
+
+.switch-slider::before {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--text-muted);
+  border-radius: 50%;
+  top: 50%;
+  left: 2px;
+  transform: translateY(-50%);
+  transition: all var(--transition-base);
+}
+
+.switch-input:checked + .switch-slider {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.switch-input:checked + .switch-slider::before {
+  background: white;
+  left: 26px;
+}
+
+.switch-label {
+  font-size: var(--font-small);
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+}
+
+/* Botones de acción */
+.acciones-buttons {
+  display: flex;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.btn-calcular,
+.btn-excel {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.875rem 1.5rem;
+  font-weight: var(--weight-semibold);
+  transition: all var(--transition-base);
+}
+
+.btn-calcular {
+  flex: 1;
+}
+
+/* Spinners */
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+.spinner-small {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-primary);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==================== TOAST ==================== */
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  margin-bottom: 1.5rem;
+  font-size: var(--font-small);
+  font-weight: var(--weight-medium);
+  box-shadow: var(--shadow-md);
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-success {
+  border-left: 4px solid var(--color-success);
+  color: var(--color-success);
+}
+
+.toast-error {
+  border-left: 4px solid var(--color-danger);
+  color: var(--color-danger);
+}
+
+.toast-warning {
+  border-left: 4px solid var(--color-warning);
+  color: var(--color-warning);
+}
+
+.toast-close {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  transition: color var(--transition-base);
+}
+
+.toast-close:hover {
+  color: var(--text-primary);
+}
+
+/* ==================== LOADING ==================== */
+
+.loading-container {
+  padding: 4rem 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ==================== RESULTADOS ==================== */
+
+.resultados-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Tabla */
+.tabla-container {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.tabla-incentivos {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-small);
+}
+
+.tabla-incentivos thead {
+  background: var(--bg-elevated);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.tabla-incentivos th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: var(--weight-semibold);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: var(--font-tiny);
+  white-space: nowrap;
+}
+
+.tabla-incentivos tbody tr {
+  border-bottom: 1px solid var(--border-color);
+  transition: background var(--transition-base);
+}
+
+.tabla-incentivos tbody tr:hover {
+  background: var(--bg-elevated);
+}
+
+.tabla-incentivos td {
+  padding: 1rem;
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.col-vendedor {
+  min-width: 200px;
+}
+
+.vendedor-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.vendedor-id {
+  font-size: var(--font-tiny);
+  color: var(--text-muted);
+  font-weight: var(--weight-semibold);
+}
+
+.vendedor-nombre {
+  font-size: var(--font-small);
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+}
+
+.col-monto {
+  text-align: right;
+  font-family: 'Courier New', monospace;
+  color: var(--text-secondary);
+}
+
+.col-monto-bold {
+  text-align: right;
+  font-family: 'Courier New', monospace;
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+}
+
+.col-monto-highlight {
+  text-align: right;
+  font-family: 'Courier New', monospace;
+  font-weight: var(--weight-bold);
+  color: var(--color-primary-light);
+  font-size: var(--font-body);
+}
+
+.col-cumple {
+  text-align: center;
+}
+
+.badge-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: var(--radius-md);
+  color: var(--color-success);
+  font-size: var(--font-tiny);
+  font-weight: var(--weight-semibold);
+}
+
+.badge-x {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius-md);
+  color: var(--color-danger);
+  font-size: var(--font-tiny);
+  font-weight: var(--weight-semibold);
+}
+
+.col-porcentaje {
+  text-align: center;
+  font-weight: var(--weight-bold);
+  color: var(--color-primary-light);
+}
+
+.col-incentivo {
+  text-align: right;
+  font-family: 'Courier New', monospace;
+  font-weight: var(--weight-semibold);
+  color: var(--color-primary-light);
+}
+
+.col-total {
+  text-align: right;
+  font-family: 'Courier New', monospace;
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  font-size: var(--font-body);
+}
+
+/* Badges de estado */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--radius-md);
+  font-size: var(--font-tiny);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.badge-success {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: var(--color-success);
+}
+
+.badge-warning {
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: var(--color-warning);
+}
+
+.badge-muted {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+}
+
+/* Totales */
+.tabla-incentivos tfoot {
+  background: var(--bg-elevated);
+  border-top: 2px solid var(--border-color);
+}
+
+.fila-totales td {
+  padding: 1.25rem 1rem;
+  font-weight: var(--weight-bold);
+}
+
+.total-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-primary);
+  font-size: var(--font-body);
+}
+
+.total-value {
+  text-align: right;
+  font-family: 'Courier New', monospace;
+  color: var(--color-primary-light);
+  font-size: var(--font-body);
+}
+
+.total-value-main {
+  text-align: right;
+  font-family: 'Courier New', monospace;
+  color: var(--color-primary-light);
+  font-size: var(--font-h3);
+}
+
+.total-count {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: var(--font-small);
+}
+
+/* ==================== MÉTRICAS ==================== */
+
+.metricas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.metrica-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.metrica-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-color-light);
+}
+
+.metrica-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.metrica-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  flex: 1;
+}
+
+.metrica-label {
+  font-size: var(--font-small);
+  color: var(--text-secondary);
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metrica-value {
+  font-size: var(--font-h2);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  font-family: 'Courier New', monospace;
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 1024px) {
+  .tabla-container {
+    overflow-x: auto;
+  }
+
+  .tabla-incentivos {
+    min-width: 1200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .incentivos-container {
+    padding: 1rem;
+  }
+
+  .incentivos-header {
+    padding: 1.5rem;
+  }
+
+  .header-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .controles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .acciones-buttons {
+    flex-direction: column;
+  }
+
+  .metricas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metrica-value {
+    font-size: var(--font-h3);
+  }
+}

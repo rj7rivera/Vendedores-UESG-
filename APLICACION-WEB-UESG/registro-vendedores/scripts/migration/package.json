@@ -1,0 +1,22 @@
+{
+  "name": "migration-scripts",
+  "version": "1.0.0",
+  "description": "Scripts de migración de localStorage a Supabase",
+  "type": "module",
+  "scripts": {
+    "backup": "node 01-backup-localstorage.js",
+    "migrate:users": "node 03-migrate-users.js",
+    "migrate:vendedores": "node 04-migrate-vendedores.js",
+    "migrate:pedidos": "node 05-migrate-pedidos.js",
+    "migrate:ventas": "node 06-migrate-ventas.js",
+    "verify": "node 07-verify.js",
+    "migrate:all": "npm run migrate:users && npm run migrate:vendedores && npm run migrate:pedidos && npm run migrate:ventas && npm run verify"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5"
+  }
+}

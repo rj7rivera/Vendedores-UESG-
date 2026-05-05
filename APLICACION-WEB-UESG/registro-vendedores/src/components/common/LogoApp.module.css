@@ -1,0 +1,327 @@
+/* Logo de la Aplicación - Estilos Premium Dark */
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.logoContainer.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ========== TAMAÑOS ========== */
+
+.sizeSmall .logoIcon {
+  width: 40px;
+  height: 40px;
+}
+
+.sizeSmall .logoTitle {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.sizeSmall .logoSubtitle {
+  font-size: 0.75rem;
+}
+
+.sizeMedium .logoIcon {
+  width: 56px;
+  height: 56px;
+}
+
+.sizeMedium .logoTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.sizeMedium .logoSubtitle {
+  font-size: 0.85rem;
+}
+
+.sizeLarge .logoIcon {
+  width: 72px;
+  height: 72px;
+}
+
+.sizeLarge .logoTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.sizeLarge .logoSubtitle {
+  font-size: 0.95rem;
+}
+
+.sizeHero .logoIcon {
+  width: 120px;
+  height: 120px;
+}
+
+.sizeHero .logoTitle {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.sizeHero .logoSubtitle {
+  font-size: 1.15rem;
+}
+
+/* ========== MODOS ========== */
+
+.modeHeader {
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+.modeSplash,
+.modeLogin,
+.modeWelcome {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.modeSplash .logoText {
+  margin-top: 1.5rem;
+}
+
+.modeLogin .logoText {
+  margin-top: 1rem;
+}
+
+.modeWelcome .logoText {
+  margin-top: 1.5rem;
+}
+
+/* ========== LOGO ICON ========== */
+
+.logoIcon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logoGlow {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Efecto glow azul profesional */
+.logoGlow::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  background: radial-gradient(
+    circle at center,
+    rgba(59, 130, 246, 0.25) 0%,
+    rgba(37, 99, 235, 0.15) 30%,
+    rgba(30, 64, 175, 0.08) 50%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  animation: pulseGlow 3s ease-in-out infinite;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.logoSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 4px 12px rgba(59, 130, 246, 0.4));
+}
+
+.logoImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: 
+    drop-shadow(0 0 20px rgba(59, 130, 246, 0.4))
+    drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5))
+    brightness(1.05)
+    contrast(1.1);
+  transition: all 0.3s ease;
+}
+
+/* Versión premium con mejor contraste */
+.modeHeader .logoImage {
+  filter: 
+    drop-shadow(0 0 12px rgba(59, 130, 246, 0.3))
+    drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4))
+    brightness(1.02);
+}
+
+/* Efecto hover más profesional */
+.modeHeader:hover .logoImage {
+  filter: 
+    drop-shadow(0 0 24px rgba(59, 130, 246, 0.6))
+    drop-shadow(0 4px 16px rgba(0, 0, 0, 0.6))
+    brightness(1.08)
+    contrast(1.15);
+  transform: scale(1.03);
+}
+
+/* ========== TEXTO ========== */
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.logoTitle {
+  margin: 0;
+  color: var(--color-text-primary, #FFFFFF);
+  font-weight: 700;
+  font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+  line-height: 1.2;
+  background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.logoSubtitle {
+  margin: 0;
+  color: var(--color-text-secondary, #94A3B8);
+  font-weight: 400;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 768px) {
+  .modeHeader.sizeLarge .logoIcon {
+    width: 80px;
+    height: 80px;
+  }
+
+  .modeHeader.sizeLarge .logoTitle {
+    font-size: 1.5rem;
+  }
+
+  .modeHeader.sizeMedium .logoIcon {
+    width: 72px;
+    height: 72px;
+  }
+
+  .modeHeader.sizeMedium .logoTitle {
+    font-size: 1.35rem;
+  }
+
+  .sizeHero .logoIcon {
+    width: 140px;
+    height: 140px;
+  }
+
+  .sizeHero .logoTitle {
+    font-size: 2.75rem;
+  }
+
+  .sizeHero .logoSubtitle {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .sizeHero .logoIcon {
+    width: 120px;
+    height: 120px;
+  }
+
+  .sizeHero .logoTitle {
+    font-size: 2.25rem;
+  }
+
+  .sizeHero .logoSubtitle {
+    font-size: 1.05rem;
+  }
+}
+
+/* ========== ANIMACIONES ADICIONALES ========== */
+
+.logoContainer.visible .logoIcon {
+  animation: fadeInScale 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.logoContainer.visible .logoTitle {
+  animation: fadeInUp 0.6s ease-out 0.2s forwards;
+  opacity: 0;
+}
+
+.logoContainer.visible .logoSubtitle {
+  animation: fadeInUp 0.6s ease-out 0.4s forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-10deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== HOVER (solo en header) ========== */
+
+.modeHeader .logoIcon {
+  transition: transform 0.3s ease;
+}
+
+.modeHeader:hover .logoIcon {
+  transform: scale(1.05);
+}
+
+.modeHeader:hover .logoGlow::before {
+  animation: pulseGlowFast 1.5s ease-in-out infinite;
+}
+
+@keyframes pulseGlowFast {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}

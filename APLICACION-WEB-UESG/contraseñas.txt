@@ -1,0 +1,15 @@
+# ADMINISTRADOR
+Email: ryan1095.jimenez@gmail.com
+Password: 1234567
+
+# VENDEDOR
+ID: vendedor1@test.com
+PIN: 123456
+
+
+usuario ad
+ryan1095.jimenez@gmail.com
+contraseña base de dato
+RyanRiveraJ1095*
+
+

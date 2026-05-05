@@ -1,0 +1,342 @@
+/* Estilos para la Página de Productos Admin - UI/UX Mejorado */
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  margin-top: 2.5rem;
+  margin-bottom: 3.5rem;
+  padding: 0 2rem;
+}
+
+.statCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+/* Gradientes sutiles para cada tipo de stat */
+.statCardPrimary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), #60A5FA);
+}
+
+.statCardSuccess::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-success), #34D399);
+}
+
+.statCardInfo::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #3B82F6, #60A5FA);
+}
+
+.statCardWarning::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-warning), #FBBF24);
+}
+
+.statCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.statIcon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--color-primary);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.statIconSuccess {
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--color-success);
+}
+
+.statIconInfo {
+  background: rgba(59, 130, 246, 0.12);
+  color: #3B82F6;
+}
+
+.statIconWarning {
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--color-warning);
+}
+
+.statContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.statLabel {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.statValueWrapper {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.statValue {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.statBadge {
+  padding: 0.25rem 0.625rem;
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--color-primary);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: lowercase;
+}
+
+/* Contenedor principal con padding */
+.productosContent {
+  padding: 0 2rem;
+}
+
+/* EmptyState mejorado */
+.emptyStateWrapper {
+  padding: 4rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.emptyActions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+/* Contenedor con padding lateral */
+.productosContent {
+  padding: 0 2rem;
+}
+
+.emptyHint {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  background: rgba(37, 99, 235, 0.08);
+  border-left: 3px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  max-width: 500px;
+  text-align: left;
+}
+
+/* Wrapper de cards */
+.productoCardWrapper {
+  position: relative;
+}
+
+.cardActions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.cardActions button {
+  flex: 1;
+}
+
+/* Modal de detalle mejorado */
+.detalleProducto {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.detalleSection {
+  padding: 1.25rem;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.detalleSection h4 {
+  margin: 0 0 1.25rem 0;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid rgba(37, 99, 235, 0.2);
+}
+
+.detalleGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.detalleGrid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+}
+
+.detalleGrid span {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.detalleGrid strong {
+  color: var(--text-primary);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.asignacionesList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.asignacionItem {
+  padding: 1.25rem;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--color-primary);
+  transition: all 0.2s ease;
+}
+
+.asignacionItem:hover {
+  border-left-width: 4px;
+  box-shadow: var(--shadow-md);
+  transform: translateX(2px);
+}
+
+.asignacionVendedor {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.asignacionStats {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.vendido {
+  color: var(--color-success) !important;
+}
+
+.restante {
+  color: var(--color-warning) !important;
+}
+
+.noAsignaciones {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 1.5rem;
+  font-style: italic;
+}
+
+/* Responsive mejorado */
+@media (max-width: 968px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 1.5rem;
+  }
+
+  .productosContent {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+    padding: 0 1rem;
+    margin-top: 2rem;
+  }
+
+  .productosContent {
+    padding: 0 1rem;
+  }
+
+  .statCard {
+    padding: 1.5rem;
+  }
+
+  .statValue {
+    font-size: 1.75rem;
+  }
+
+  .detalleGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .asignacionStats {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .emptyStateWrapper {
+    padding: 2rem 1rem;
+  }
+
+  .emptyHint {
+    font-size: 0.8rem;
+    padding: 0.625rem 1rem;
+  }
+}

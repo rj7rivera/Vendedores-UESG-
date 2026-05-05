@@ -1,0 +1,224 @@
+/* Estilos para el componente de instalación PWA */
+
+.installButton {
+  position: relative;
+  animation: pulseInstall 2s ease-in-out infinite;
+}
+
+@keyframes pulseInstall {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+.installButton:hover {
+  animation: none;
+}
+
+/* ========== MODAL ========== */
+
+.installModal {
+  max-width: 600px;
+}
+
+.modalContent {
+  padding: 1rem;
+}
+
+/* ========== HEADER DE INSTRUCCIONES ========== */
+
+.instructionsHeader {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.instructionsHeader svg,
+.instructionsHeader img {
+  color: var(--color-primary, #3B82F6);
+  margin-bottom: 1rem;
+}
+
+.instructionsHeader h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary, #FFFFFF);
+}
+
+.instructionsHeader p {
+  margin: 0;
+  color: var(--color-text-secondary, #94A3B8);
+  font-size: 0.95rem;
+}
+
+/* ========== LISTA DE PASOS ========== */
+
+.stepsList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem 0;
+  counter-reset: step;
+}
+
+.stepsList li {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: rgba(59, 130, 246, 0.05);
+  border: 1px solid rgba(59, 130, 246, 0.1);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.stepsList li:hover {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.2);
+  transform: translateX(4px);
+}
+
+.stepIcon {
+  flex-shrink: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.stepsList li > div:last-child {
+  flex: 1;
+}
+
+.stepsList li strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-primary, #FFFFFF);
+  margin-bottom: 0.25rem;
+}
+
+.stepsList li p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary, #94A3B8);
+  line-height: 1.5;
+}
+
+/* ========== INSTRUCCIONES POR PLATAFORMA ========== */
+
+.androidInstructions,
+.desktopInstructions {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: rgba(16, 185, 129, 0.05);
+  border: 1px solid rgba(16, 185, 129, 0.1);
+  border-radius: 12px;
+}
+
+.androidInstructions h4,
+.desktopInstructions h4 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-primary, #FFFFFF);
+}
+
+.androidInstructions ol,
+.desktopInstructions ol {
+  margin: 0;
+  padding-left: 1.5rem;
+  color: var(--color-text-secondary, #94A3B8);
+  font-size: 0.9rem;
+}
+
+.androidInstructions li,
+.desktopInstructions li {
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+/* ========== BENEFICIOS ========== */
+
+.benefits {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.1) 0%,
+    rgba(37, 99, 235, 0.05) 100%
+  );
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 12px;
+}
+
+.benefits h4 {
+  margin: 0 0 1rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text-primary, #FFFFFF);
+}
+
+.benefits ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.benefits li {
+  padding: 0.5rem 0;
+  color: var(--color-text-secondary, #E2E8F0);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.benefits li:last-child {
+  border-bottom: none;
+}
+
+/* ========== MODAL ACTIONS ========== */
+
+.modalActions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 640px) {
+  .modalContent {
+    padding: 0.5rem;
+  }
+
+  .instructionsHeader h3 {
+    font-size: 1.25rem;
+  }
+
+  .stepsList li {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .stepIcon {
+    text-align: center;
+  }
+
+  .benefits {
+    padding: 1rem;
+  }
+
+  .benefits h4 {
+    font-size: 1rem;
+  }
+
+  .benefits li {
+    font-size: 0.875rem;
+  }
+}
